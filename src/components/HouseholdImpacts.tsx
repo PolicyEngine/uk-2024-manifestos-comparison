@@ -17,7 +17,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   Cell,
   ReferenceLine,
@@ -352,9 +351,8 @@ export default function HouseholdImpacts({ year, includeIndirect }: Props) {
               <XAxis dataKey="party" />
               <YAxis tickFormatter={(v: number) => fmt(v)} />
               <Tooltip formatter={(v) => fmt(Number(v))} />
-              <Legend />
               <ReferenceLine y={0} stroke="#999" strokeDasharray="3 3" />
-              <Bar dataKey="value" name="Net income change">
+              <Bar dataKey="value" name={selectedMetric}>
                 {chartData.map((entry) => (
                   <Cell
                     key={entry.party}

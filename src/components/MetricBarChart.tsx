@@ -5,7 +5,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   Cell,
   ReferenceLine,
@@ -94,7 +93,6 @@ export default function MetricBarChart({ data, metric }: Props) {
             }
           />
           <Tooltip formatter={(v) => formatter(Number(v))} />
-          <Legend />
           <ReferenceLine y={0} stroke="#999" strokeDasharray="3 3" />
           <Bar dataKey="value" name={metric.label}>
             {chartData.map((entry) => (
